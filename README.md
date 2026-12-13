@@ -8,7 +8,7 @@ The server is the source of truth. The app does not ask each user to wire plugin
 
 ## What it does
 
-- **Seerr** — Dashboard → Plugins → Zelefin. Paste the Seerr URL and API key (Seerr → Settings → General). Zelefin signs each user in automatically.
+- **Seerr** — Dashboard → Plugins → Zelefin. Paste the Seerr URL. Zelefin fills it in during setup, and each user signs in with their own account.
 - **Intro Skipper defaults** — Optional auto-skip for intros and credits, with a lock so devices cannot override them.
 - **Push notifications** — Item added (movies and grouped episodes), session started (admins), playback started (admins), user locked out, plus a webhook for Seerr or the Jellyfin webhook plugin. Alerts go through [Zelefin’s push service](https://push.zelefin.app); you never paste an Apple key or Firebase credentials. The server still sends each push. Zelefin can mute the banner while the app is open, while a title is playing, and during quiet hours (device settings).
 
@@ -30,7 +30,7 @@ Dashboard → Plugins → Zelefin
 
 **Application**
 
-- Seerr / Jellyseerr URL and API key (Seerr → Settings → General)
+- Seerr / Jellyseerr URL
 - Auto-skip intros / credits, and whether those are locked
 - Phone notifications: no Apple or Firebase setup. iOS and Android devices register after sign-in.
 

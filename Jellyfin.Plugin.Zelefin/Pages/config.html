@@ -8,7 +8,7 @@
             </div>
             <p>
                 Settings here apply to every Zelefin install signed in to this server.
-                Users do not have to type a Seerr URL or password on their phones.
+                Users do not have to type the Seerr URL on their phones.
             </p>
         </div>
 
@@ -18,13 +18,8 @@
                 <div class="inputContainer">
                     <label class="inputLabel" for="seerrUrl">Seerr / Jellyseerr URL</label>
                     <input id="seerrUrl" type="text" is="emby-input" placeholder="https://seerr.example.com" />
-                </div>
-                <div class="inputContainer">
-                    <label class="inputLabel" for="seerrApiKey">Seerr API key</label>
-                    <input id="seerrApiKey" type="password" is="emby-input" autocomplete="off" />
                     <div class="fieldDescription">
-                        Seerr → Settings → General → API Key. Paste this once. Zelefin then signs each Jellyfin user in automatically — no password on the phone.
-                        Leave blank when saving if the key is already stored.
+                        Zelefin fills this in during setup. Each person still signs in to Seerr with their own account.
                     </div>
                 </div>
             </fieldset>

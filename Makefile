@@ -1,6 +1,6 @@
 .PHONY: test build zip deploy relay
 
-VERSION := 1.2.4.0
+VERSION := 1.2.5.0
 FILE := zelefin-$(VERSION).zip
 
 test:

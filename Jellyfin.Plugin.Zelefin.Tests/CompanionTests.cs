@@ -33,8 +33,6 @@ public class ClientConfigTests
         Assert.False(client.AutoSkipCredits);
         Assert.True(client.LockAutoSkip);
         Assert.True(client.NotificationsReady);
-        Assert.Equal("", client.SeerrApiKey);
-        Assert.False(client.SeerrSignInReady);
         var json = JsonSerializer.Serialize(client);
         Assert.DoesNotContain("PRIVATE KEY", json);
         Assert.DoesNotContain("Apns", json);
@@ -109,15 +107,13 @@ public class ClientConfigTests
     }
 
     [Fact]
-    public void From_includes_seerr_api_key_when_set()
+    public void Client_config_never_carries_a_seerr_key()
     {
-        var client = ClientConfig.From(new PluginConfiguration
-        {
-            SeerrUrl = "https://seerr.example.com",
-            SeerrApiKey = " seerr-secret "
-        });
-        Assert.True(client.SeerrSignInReady);
-        Assert.Equal("seerr-secret", client.SeerrApiKey);
+        var client = ClientConfig.From(new PluginConfiguration { SeerrUrl = "https://seerr.example.com" });
+        var json = JsonSerializer.Serialize(client);
+        Assert.Contains("\"seerrUrl\":\"https://seerr.example.com\"", json);
+        Assert.DoesNotContain("ApiKey", json, StringComparison.OrdinalIgnoreCase);
+        Assert.Null(typeof(PluginConfiguration).GetProperty("SeerrApiKey"));
     }
 
     [Theory]

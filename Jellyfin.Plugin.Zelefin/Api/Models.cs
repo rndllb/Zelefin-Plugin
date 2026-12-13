@@ -3,19 +3,13 @@ using System.Text.Json.Serialization;
 namespace Jellyfin.Plugin.Zelefin.Api;
 
 /// <summary>
-/// Public config the Zelefin app fetches after sign-in. Apple Push and Firebase secrets
-/// stay on the publisher relay, never in this payload.
+/// Config every signed-in user can read, so it holds no secrets: no Seerr API key, and
+/// no Apple Push or Firebase credentials.
 /// </summary>
 public class ClientConfig
 {
     [JsonPropertyName("seerrUrl")]
     public string SeerrUrl { get; set; } = string.Empty;
-
-    [JsonPropertyName("seerrApiKey")]
-    public string SeerrApiKey { get; set; } = string.Empty;
-
-    [JsonPropertyName("seerrSignInReady")]
-    public bool SeerrSignInReady { get; set; }
 
     [JsonPropertyName("autoSkipIntro")]
     public bool AutoSkipIntro { get; set; }
@@ -32,9 +26,6 @@ public class ClientConfig
     public static ClientConfig From(Configuration.PluginConfiguration config) => new()
     {
         SeerrUrl = Configuration.PluginConfiguration.NormalizeUrl(config.SeerrUrl),
-        SeerrApiKey = config.SeerrApiKey?.Trim() ?? string.Empty,
-        SeerrSignInReady = !string.IsNullOrWhiteSpace(Configuration.PluginConfiguration.NormalizeUrl(config.SeerrUrl))
-            && !string.IsNullOrWhiteSpace(config.SeerrApiKey),
         AutoSkipIntro = config.AutoSkipIntro,
         AutoSkipCredits = config.AutoSkipCredits,
         LockAutoSkip = config.LockAutoSkip,

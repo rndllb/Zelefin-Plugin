@@ -12,11 +12,6 @@ public class PluginConfiguration : BasePluginConfiguration
 {
     public string SeerrUrl { get; set; } = string.Empty;
 
-    /// <summary>
-    /// Seerr Settings → General API key. Lets Zelefin sign users in without their password.
-    /// </summary>
-    public string SeerrApiKey { get; set; } = string.Empty;
-
     public bool AutoSkipIntro { get; set; }
 
     public bool AutoSkipCredits { get; set; }
