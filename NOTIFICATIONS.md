@@ -116,3 +116,14 @@ Media available (everyone):
   }
 ]
 ```
+
+
+## Evey
+
+Evey has no push for apps and its plugins can't see events, so alerts while Zelefin is closed use an Evey webhook:
+
+1. Zelefin → Settings → Notifications → **Alerts When Zelefin Is Closed**. Allow notifications and turn it on.
+2. In Evey, an administrator opens Admin → Webhooks → Create Webhook, pastes the **URL** and **Secret** Zelefin shows, and ticks only the events Zelefin lists.
+3. Press **Test**. The phone gets an alert and Zelefin's status turns to Connected.
+
+The secret signs every delivery, so the push service ignores anything that isn't from your server. While Zelefin is open it also checks Evey's own notification bell, so titles arrive either way. See `relay-node/README.md` for the details.
